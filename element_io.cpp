@@ -31,7 +31,7 @@ bool isValidFloatString(const string& s) {
 	return hasDigit;
 }
 	
-bool paresElement(const string& input, Complex& out) {
+bool parseElement(const string& input, Complex& out) {
 	string s = input;
 	while (!s.empty() && s.front() == ' ') s.erase(0, 1);
 	while (!s.empty() && s.back() == ' ') s.pop_back();
