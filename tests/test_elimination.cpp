@@ -1,8 +1,8 @@
 #include <iostream>
 #include <string>
-#include "Parser.h"
-#include "element_io.h"
-#include "Elimination.h"
+#include "../Parser.h"
+#include "../element_io.h"
+#include "../Elimination.h"
 using namespace std;
 
 // Print the expected result
