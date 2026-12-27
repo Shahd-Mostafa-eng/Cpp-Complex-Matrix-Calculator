@@ -40,8 +40,8 @@ const double SINGULAR_LIMIT = 1e-6;
 
 // Gauss-Jordan elimination
 bool gaussJordan(const Matrix& a, Num& det, Matrix& inv) {
-    Num w[MAX_SIZE][2 * MAX_SIZE];
-    double scale[MAX_SIZE];
+    static Num w[MAX_SIZE][2 * MAX_SIZE];
+static double scale[MAX_SIZE];
     int n = a.getRows();
     det = Num(1, 0);
 
