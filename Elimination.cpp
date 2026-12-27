@@ -48,6 +48,7 @@ static double scale[MAX_SIZE];
     // Step 1: Build [A | I]
     for (int i = 0; i < n; i++) {
         scale[i] = 0;
+        for (int j = 0; j < 2 * n; j++) w[i][j] = Num(0, 0);
         for (int j = 0; j < n; j++) {
             w[i][j] = Num(a.get(i, j).real(), a.get(i, j).imag());
             if (w[i][j].magnitude() > scale[i]) scale[i] = w[i][j].magnitude();
