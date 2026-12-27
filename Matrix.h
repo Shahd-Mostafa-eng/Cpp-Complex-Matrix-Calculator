@@ -1,49 +1,20 @@
 #pragma once
 #include "Complex.h"
 
+const int MAX_SIZE = 100;
+
 class Matrix {
 private:
     int rows;
     int cols;
-    Complex data[100][100]; // مصفوفة ثنائية لتخزين الأرقام
+    Complex data[MAX_SIZE][MAX_SIZE]; // مصفوفة ثنائية لتخزين الأرقام
 
 public:
-    // تهيئة المصفوفة بحجم 0
-    Matrix() {
-        rows = 0;
-        cols = 0;
-    }
-
-    // تغيير حجم المصفوفة
-    void resize(int r, int c) {
-        rows = r;
-        cols = c;
-    }
-
-    // دوال إرجاع عدد الصفوف والأعمدة
-    int getRows() const {
-        return rows;
-    }
-
-    int getCols() const {
-        return cols;
-    }
-
-    // هل المصفوفة مربعة؟
-    bool isSquare() const {
-        if (rows == cols && rows > 0) {
-            return true;
-        }
-        return false;
-    }
-
-    // جلب عنصر من المصفوفة
-    Complex get(int i, int j) const {
-        return data[i][j];
-    }
-
-    // تعديل عنصر في المصفوفة
-    void set(int i, int j, Complex v) {
-        data[i][j] = v;
-    }
+    Matrix();
+    void resize(int r, int c);
+    int getRows() const;
+    int getCols() const;
+    void set(int r, int c, const Complex& val);
+    Complex get(int r, int c) const;
+    bool isSquare() const;
 };
