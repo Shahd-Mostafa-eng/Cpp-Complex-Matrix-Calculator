@@ -4,7 +4,7 @@
 #include "Matrix.h"
 
 bool isValidFloatString(const std::string& s);
-bool paresElement(const std::string& input, Complex& out);
+bool parseElement(const std::string& input, Complex& out);
 
 std::string formatNumber(float value);
 std::string formatComplex(const Complex& c);
