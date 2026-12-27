@@ -1,50 +1,52 @@
-#include "Complex.h"
+// Tests the class Complex with sample input.
 #include <iostream>
-#include <string>
+#include <cmath>
+#include "Complex.h"
 using namespace std;
 
 int main() {
-    float r1, i1, r2, i2;
-
-    cout << "Enter first complex number (real imag): ";
-    cin >> r1 >> i1;
-
-    cout << "Enter second complex number (real imag): ";
-    cin >> r2 >> i2;
-
-    Complex a(r1, i1);
-    Complex b(r2, i2);
+    Complex a(3, 4);
+    Complex b(1, -2);
 
     Complex sum = a.add(b);
+    cout << "Expected sum: 4 + 2i" << endl;
+    cout << "Actual sum:   " << sum.real() << " + " << sum.imag() << "i" << endl;
+    if (fabs(sum.real() - 4) < 0.001 && fabs(sum.imag() - 2) < 0.001) cout << "PASS" << endl;
+    else cout << "FAIL" << endl;
+
     Complex diff = a.subtract(b);
+    cout << "\nExpected diff: 2 + 6i" << endl;
+    cout << "Actual diff:   " << diff.real() << " + " << diff.imag() << "i" << endl;
+    if (fabs(diff.real() - 2) < 0.001 && fabs(diff.imag() - 6) < 0.001) cout << "PASS" << endl;
+    else cout << "FAIL" << endl;
+
     Complex prod = a.multiply(b);
+    cout << "\nExpected prod: 11 + -2i" << endl;
+    cout << "Actual prod:   " << prod.real() << " + " << prod.imag() << "i" << endl;
+    if (fabs(prod.real() - 11) < 0.001 && fabs(prod.imag() - (-2)) < 0.001) cout << "PASS" << endl;
+    else cout << "FAIL" << endl;
+
     Complex quot = a.divide(b);
+    cout << "\nExpected quot: -1 + 2i" << endl;
+    cout << "Actual quot:   " << quot.real() << " + " << quot.imag() << "i" << endl;
+    if (fabs(quot.real() - (-1)) < 0.001 && fabs(quot.imag() - 2) < 0.001) cout << "PASS" << endl;
+    else cout << "FAIL" << endl;
 
-    cout << "\nSum:  " << sum.real() << " + " << sum.imag() << "i" << endl;
-    cout << "Diff: " << diff.real() << " + " << diff.imag() << "i" << endl;
-    cout << "Prod: " << prod.real() << " + " << prod.imag() << "i" << endl;
+    float mag = a.magnitude();
+    cout << "\nExpected magnitude: 5" << endl;
+    cout << "Actual magnitude:   " << mag << endl;
+    if (fabs(mag - 5) < 0.001) cout << "PASS" << endl;
+    else cout << "FAIL" << endl;
 
-    if (quot.isFinite()) {
-        cout << "Quot: " << quot.real() << " + " << quot.imag() << "i" << endl;
-    }
-    else {
-        cout << "Quot: Error (cannot divide by zero)" << endl;
-    }
-
-    cout << "Magnitude of a: " << a.magnitude() << endl;
-    cout << "Is a finite? " << (a.isFinite() ? "Yes" : "No") << endl;
-
-    // Test parseComplex
-    string input;
-    Complex parsed;
-    cout << "\nEnter a complex string to parse (e.g. 3+4i, -2j, 5): ";
-    cin >> input;
-
-    if (parseComplex(input, parsed)) {
-        cout << "Parsed: " << parsed.real() << " + " << parsed.imag() << "i" << endl;
-    }
-    else {
-        cout << "Invalid complex string!" << endl;
+    Complex zero(0, 0);
+    Complex bad = a.divide(zero);
+    cout << "\nExpected divide by zero: Error" << endl;
+    if (!bad.isFinite()) {
+        cout << "Actual divide by zero:   Error" << endl;
+        cout << "PASS" << endl;
+    } else {
+        cout << "Actual divide by zero:   " << bad.real() << " + " << bad.imag() << "i" << endl;
+        cout << "FAIL" << endl;
     }
 
     return 0;
