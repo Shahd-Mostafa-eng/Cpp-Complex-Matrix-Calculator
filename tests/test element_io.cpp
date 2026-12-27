@@ -187,7 +187,7 @@ cout << "\n formatNumber \n";
 	cout << "1.23456f -> "<< formatNumber(1.23456f) << "\n";
 	cout << "1e-8f -> "<< formatNumber(1e-8f) << "\n";
 
-	cout << "\n paresElement & formatComplex \n";
+	cout << "\n parseElement & formatComplex \n";
 	const char* samples[] = { "3+4i", "-2-i", "i", "-i", "5", " 2.5i ", "3+4j" };
 	for (const char* raw : samples) {
 		Complex c;
