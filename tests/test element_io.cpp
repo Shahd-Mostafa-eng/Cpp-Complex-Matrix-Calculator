@@ -176,10 +176,10 @@ string matrixToString(const Matrix& mat) {
 }
 int main() {
 cout << " isValidFloatString\n";
-	cout << "2.5: " << isValidFloatString("2.5") <<"\n";
-	cout << "-3: " << isValidFloatString("-3") <<"\n";
-	cout << ".: " << isValidFloatString(".") <<"\n";
-	cout << "1.2.3: " << isValidFloatString("1.2.3") <<"\n";
+  cout << "2.5: " << (isValidFloatString("2.5") == true ? "PASS" : "FAIL") << "\n";
+  cout << "-3: " << (isValidFloatString("-3") == true ? "PASS" : "FAIL") << "\n";
+  cout << ".: " << (isValidFloatString(".") == true ? "PASS" : "FAIL") << "\n";
+  cout << "1.2.3: " << (isValidFloatString("1.2.3") == true ? "PASS" : "FAIL") << "\n";
 
 cout << "\n formatNumber \n";
 	cout << "2.0f -> "<< formatNumber(2.0f) << "\n";
@@ -187,7 +187,7 @@ cout << "\n formatNumber \n";
 	cout << "1.23456f -> "<< formatNumber(1.23456f) << "\n";
 	cout << "1e-8f -> "<< formatNumber(1e-8f) << "\n";
 
-	cout << "\n parseElement & formatComplex \n";
+	cout << "\n paresElement & formatComplex \n";
 	const char* samples[] = { "3+4i", "-2-i", "i", "-i", "5", " 2.5i ", "3+4j" };
 	for (const char* raw : samples) {
 		Complex c;
