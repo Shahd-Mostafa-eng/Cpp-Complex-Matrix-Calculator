@@ -15,7 +15,7 @@ A C++ console program that performs basic and advanced operations on matrices wi
 **Input example:** `[1+2i 3-i; 4 5i]`
 
 ## Design Diagram
-![Matrix Calculator Design Diagram](design.png)
+![Matrix Calculator Design Diagram](design_diagram.png)
 
 ## Project Files
 * `main.cpp` – takes user input, runs the selected operation, and prints the result.
