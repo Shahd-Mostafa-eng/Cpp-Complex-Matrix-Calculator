@@ -14,6 +14,8 @@ static bool nearComplex(const Complex& a, const Complex& b, float eps = 1e-3f) {
 }
 
 int main() {
+    std::cout << std::boolalpha;
+
     int passed = 0;
     int total = 0;
 
@@ -40,8 +42,10 @@ int main() {
     Matrix badB;
     badB.resize(3, 2);
     total++;
-    bool okMulErr = !multiplyMatrices(A, badB, res);
-    std::cout << "Test 2 (multiply mismatch ERROR): " << (okMulErr ? "PASS" : "FAIL") << "\n";
+    bool retMulErr = multiplyMatrices(A, badB, res);
+    bool okMulErr = !retMulErr;
+    std::cout << "Test 2 (multiply mismatch): returned " << retMulErr
+        << (okMulErr ? " (ERROR)" : " (FAIL)") << "\n";
     if (okMulErr) passed++;
 
     // 3) اختبار الأس A^2
@@ -57,17 +61,21 @@ int main() {
 
     // 4) اختبار الـ ERROR في الأس (exp = 0)
     total++;
-    bool okPowErr1 = !powerMatrix(A, 0, pRes);
-    std::cout << "Test 4 (power exp=0 ERROR): " << (okPowErr1 ? "PASS" : "FAIL") << "\n";
+    bool retPowErr1 = powerMatrix(A, 0, pRes);
+    bool okPowErr1 = !retPowErr1;
+    std::cout << "Test 4 (power exp=0): returned " << retPowErr1
+        << (okPowErr1 ? " (ERROR)" : " (FAIL)") << "\n";
     if (okPowErr1) passed++;
 
     // 5) اختبار الـ ERROR في الأس (مصفوفة مش مربعة)
     total++;
-    bool okPowErr2 = !powerMatrix(badB, 2, pRes);
-    std::cout << "Test 5 (power non-square ERROR): " << (okPowErr2 ? "PASS" : "FAIL") << "\n";
+    bool retPowErr2 = powerMatrix(badB, 2, pRes);
+    bool okPowErr2 = !retPowErr2;
+    std::cout << "Test 5 (power non-square): returned " << retPowErr2
+        << (okPowErr2 ? " (ERROR)" : " (FAIL)") << "\n";
     if (okPowErr2) passed++;
 
-    // 6) اختبار القسمة  (A / A = I)
+    // 6) اختبار القسمة (A / A = I)
     Matrix divRes;
     total++;
     bool okDiv = divideMatrices(A, A, divRes) &&
@@ -99,14 +107,18 @@ int main() {
 
     // 8) اختبار الـ ERROR في الأس (أس سالب)
     total++;
-    bool okPowNeg = !powerMatrix(A, -2, pRes);
-    std::cout << "Test 8 (power negative exp ERROR): " << (okPowNeg ? "PASS" : "FAIL") << "\n";
+    bool retPowNeg = powerMatrix(A, -2, pRes);
+    bool okPowNeg = !retPowNeg;
+    std::cout << "Test 8 (power negative exp): returned " << retPowNeg
+        << (okPowNeg ? " (ERROR)" : " (FAIL)") << "\n";
     if (okPowNeg) passed++;
 
     // 9) اختبار الـ ERROR في القسمة (مصفوفة B غير مربعة)
     total++;
-    bool okDivNonSq = !divideMatrices(A, badB, divRes);
-    std::cout << "Test 9 (divide non-square B ERROR): " << (okDivNonSq ? "PASS" : "FAIL") << "\n";
+    bool retDivNonSq = divideMatrices(A, badB, divRes);
+    bool okDivNonSq = !retDivNonSq;
+    std::cout << "Test 9 (divide non-square B): returned " << retDivNonSq
+        << (okDivNonSq ? " (ERROR)" : " (FAIL)") << "\n";
     if (okDivNonSq) passed++;
 
     // 10) اختبار الـ ERROR في القسمة (مصفوفة singular محددها = 0)
@@ -115,8 +127,10 @@ int main() {
     sing.set(0, 0, Complex(1.0f, 0.0f)); sing.set(0, 1, Complex(2.0f, 0.0f));
     sing.set(1, 0, Complex(2.0f, 0.0f)); sing.set(1, 1, Complex(4.0f, 0.0f));
     total++;
-    bool okDivSing = !divideMatrices(A, sing, divRes);
-    std::cout << "Test 10 (divide singular B ERROR): " << (okDivSing ? "PASS" : "FAIL") << "\n";
+    bool retDivSing = divideMatrices(A, sing, divRes);
+    bool okDivSing = !retDivSing;
+    std::cout << "Test 10 (divide singular B): returned " << retDivSing
+        << (okDivSing ? " (ERROR)" : " (FAIL)") << "\n";
     if (okDivSing) passed++;
 
     std::cout << "Summary: " << passed << "/" << total << " passed\n";
