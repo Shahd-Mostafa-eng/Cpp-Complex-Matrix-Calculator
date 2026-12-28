@@ -175,31 +175,72 @@ string matrixToString(const Matrix& mat) {
 	return result;
 }
 int main() {
-cout << " isValidFloatString\n";
-  cout << "2.5: " << (isValidFloatString("2.5") == true ? "PASS" : "FAIL") << "\n";
-  cout << "-3: " << (isValidFloatString("-3") == true ? "PASS" : "FAIL") << "\n";
-  cout << ".: " << (isValidFloatString(".") == true ? "PASS" : "FAIL") << "\n";
-  cout << "1.2.3: " << (isValidFloatString("1.2.3") == true ? "PASS" : "FAIL") << "\n";
+cout << "isValidFloatString\n";
+	cout << "Input=2.5 /Expected: 1 / Actual: " << isValidFloatString("2.5") << "   ";
+	if (isValidFloatString("2.5") == true) cout << "PASS\n"; else cout << "FAIL\n";
+
+	cout << "Input=-3 / Expected: 1 / Actual: " << isValidFloatString("-3") << "   ";
+	if (isValidFloatString("-3") == true) cout << "PASS\n"; else cout << "FAIL\n";
+
+	cout << "Input=. / Expected: 0 / Actual: " << isValidFloatString(".") << "   ";
+	if (isValidFloatString(".") == false) cout << "PASS\n"; else cout << "FAIL\n";
+
+	cout << "Input= 1.2.3 / Expected: 0 / Actual: " << isValidFloatString("1.2.3") << "   ";
+	if (isValidFloatString("1.2.3") == false) cout << "PASS\n"; else cout << "FAIL\n";
 
 cout << "\n formatNumber \n";
-	cout << "2.0f -> "<< formatNumber(2.0f) << "\n";
-	cout << "3.5f -> "<< formatNumber(3.5f) << "\n";
-	cout << "1.23456f -> "<< formatNumber(1.23456f) << "\n";
-	cout << "1e-8f -> "<< formatNumber(1e-8f) << "\n";
+	cout << "Expected: 2 | Actual: " << formatNumber(2.0f) << "   ";
+	if (formatNumber(2.0f) == "2") cout << "PASS\n"; else cout << "FAIL\n";
 
-	cout << "\n paresElement & formatComplex \n";
-	const char* samples[] = { "3+4i", "-2-i", "i", "-i", "5", " 2.5i ", "3+4j" };
-	for (const char* raw : samples) {
-		Complex c;
-		bool ok = parseElement(raw, c);
-		cout << "[" << raw << "] -> ok=" <<ok<< ",out=" << formatComplex(c) << "\n";
-	}
-cout << "\nmatrixToString \n";
+	cout << "Expected: 3.5 | Actual: " << formatNumber(3.5f) << "   ";
+	if (formatNumber(3.5f) == "3.5") cout << "PASS\n"; else cout << "FAIL\n";
+
+	cout << "Expected: 1.2346 | Actual: " << formatNumber(1.23456f) << "   ";
+	if (formatNumber(1.23456f) == "1.2346") cout << "PASS\n"; else cout << "FAIL\n";
+
+	cout << "Expected: 0 | Actual: " << formatNumber(1e-8f) << "   ";
+	if (formatNumber(1e-8f) == "0") cout << "PASS\n"; else cout << "FAIL\n";
+
+cout << "\n parseElement & formatComplex\n";
+	Complex c;
+	bool ok;
+	ok = parseElement("3+4i", c);
+	cout << "Input: 3+4i | Expected: 3+4i | Actual: " << formatComplex(c) << "   ";
+	if (ok == true && formatComplex(c) == "3+4i") cout << "PASS\n"; else cout << "FAIL\n";
+
+	ok = parseElement("-2-i", c);
+	cout << "Input: -2-i | Expected: -2-i | Actual: " << formatComplex(c) << "   ";
+	if (ok == true && formatComplex(c) == "-2-i") cout << "PASS\n"; else cout << "FAIL\n";
+
+	ok = parseElement("i", c);
+	cout << "Input: i | Expected: i | Actual: " << formatComplex(c) << "   ";
+	if (ok == true && formatComplex(c) == "i") cout << "PASS\n"; else cout << "FAIL\n";
+
+	ok = parseElement("-i", c);
+	cout << "Input: -i | Expected: -i | Actual: " << formatComplex(c) << "   ";
+	if (ok == true && formatComplex(c) == "-i") cout << "PASS\n"; else cout << "FAIL\n";
+
+	ok = parseElement("5", c);
+	cout << "Input: 5 | Expected: 5 | Actual: " << formatComplex(c) << "   ";
+	if (ok == true && formatComplex(c) == "5") cout << "PASS\n"; else cout << "FAIL\n";
+
+	ok = parseElement(" 2.5i ", c);
+	cout << "Input:  2.5i  | Expected: 2.5i | Actual: " << formatComplex(c) << "   ";
+	if (ok == true && formatComplex(c) == "2.5i") cout << "PASS\n"; else cout << "FAIL\n";
+
+	ok = parseElement("3+4j", c);
+	cout << "Input: 3+4j | Expected ok: 0 | Actual ok: " << ok << "   ";
+	if (ok == false) cout << "PASS\n"; else cout << "FAIL\n";
+
+cout << "\n matrixToString\n";
 	Matrix m;
 	m.rows = 1;
 	m.cols = 2;
 	m.data[0][0] = Complex(1.0f, 2.0f);
 	m.data[0][1] = Complex(0.0f, -1.0f);
-	cout << matrixToString(m) << "\n";
+
+	cout << "Expected: [1+2i -i] | Actual: " << matrixToString(m) << "   ";
+	if (matrixToString(m) == "[1+2i -i]") cout << "PASS\n"; else cout << "FAIL\n";
+
 	return 0;
 }
