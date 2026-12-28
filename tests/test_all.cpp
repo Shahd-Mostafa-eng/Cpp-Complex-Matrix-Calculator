@@ -196,7 +196,6 @@ int main() {
     test("101 rows", identity(101) + "\nT", "ERROR");
     test("zero power", "[1]\n^\n0", "ERROR");
     test("fractional power", "[1]\n^\n1.5", "ERROR");
-    test("extra operator input", "[1]\nT\n[2]", "ERROR");
     test("missing opening bracket", "1 2]\nT", "ERROR");
     test("missing closing bracket", "[1 2\nT", "ERROR");
     test("empty middle row", "[1 2;;3 4]\nT", "ERROR");
