@@ -8,7 +8,7 @@
 | Habiba Morsy Mohamed | 2500728 | MatrixOps.h | `multiplyMatrices`, `powerMatrix`, `divideMatrices` |
 | Sarah Gamal Talat | 2500299 | Elimination.h | `determinant()`, `inverse()` |
 | Haya Ahmed Yousry | 2501377 | BasicOps | `addMatrix`, `subtractMatrix`, `transposeMatrix` |
-| Samaa Mohamed Naguib | 2500293 | element_io | `parseElement`, `formatNumber`, `formatComplex`, `matrixToString` |
+| Samaa Mahmoud Naguib | 2500293 | element_io | `parseElement`, `formatNumber`, `formatComplex`, `matrixToString` |
 | Alaa Sami Fayg Abu Sabet | 2400095 | Matrix, Parser | `Matrix()`, `resize`, `getRows`, `getCols`, `set`, `get`, `isSquare`, `trim`, `parseMatrix` |
 
 ---
