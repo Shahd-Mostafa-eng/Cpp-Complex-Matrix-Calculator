@@ -5,7 +5,7 @@ using namespace std;
 
 // Include the project without using its main as the test main
 #define main programMain
-#include "../main.cpp"
+#include "main.cpp"
 #undef main
 
 int passed = 0;
@@ -61,7 +61,7 @@ void test(const string& name, const string& input, const string& expected) {
 }
 
 // Create an identity matrix
-string identity(int n) {
+string makeIdentity(int n) {
     string s = "[";
     for (int i = 0; i < n; i++) {
         if (i > 0) s += ";";
@@ -163,9 +163,9 @@ int main() {
     test("empty input", "", "ERROR");
 
     // Matrix size
-    test("T 100x100", identity(100) + "\nT", identity(100));
-    test("* 100x100", identity(100) + "\n*\n" + identity(100), identity(100));
-    test("D 100x100", identity(100) + "\nD", "1");
+    test("T 100x100", makeIdentity(100) + "\nT", makeIdentity(100));
+    test("* 100x100", makeIdentity(100) + "\n*\n" + makeIdentity(100), makeIdentity(100));
+    test("D 100x100", makeIdentity(100) + "\nD", "1");
     test("101 columns", row(101) + "\nT", "ERROR");
 
     // Additional PDF requirements: 1x1, rectangular, complex, and bounds.
@@ -193,13 +193,20 @@ int main() {
     test("I identity", "[1 0;0 1]\nI", "[1 0;0 1]");
     test("I diagonal", "[2 0;0 4]\nI", "[0.5 0;0 0.25]");
     test("I malformed matrix", "[1 2;3]\nI", "ERROR");
-    test("101 rows", identity(101) + "\nT", "ERROR");
+    test("101 rows", makeIdentity(101) + "\nT", "ERROR");
     test("zero power", "[1]\n^\n0", "ERROR");
     test("fractional power", "[1]\n^\n1.5", "ERROR");
     test("missing opening bracket", "1 2]\nT", "ERROR");
     test("missing closing bracket", "[1 2\nT", "ERROR");
     test("empty middle row", "[1 2;;3 4]\nT", "ERROR");
     test("invalid complex token", "[1+xi]\nT", "ERROR");
+
+    // Additional complex matrix edge cases
+    test("D complex with row swap", "[0 1+i;2-i 3]\nD", "-3-i");
+    test("I complex non-diagonal", "[i 1;1 i]\nI", "[-0.5i 0.5;0.5 -0.5i]");
+    test("^ complex upper triangular", "[i 1;0 i]\n^\n3", "[-i -3;0 -i]");
+    test("* complex rectangular cancellation", "[1+i 2-i]\n*\n[1-i;2+i]", "[7]");
+    test("/ complex non-diagonal divisor", "[1+i 2;3-i 4i]\n/\n[i 1;0 i]", "[1-i 1-i;-1-3i 7-i]");
 
     cout << "Summary: " << passed << " / " << total << " passed" << endl;
     return passed == total ? 0 : 1;
